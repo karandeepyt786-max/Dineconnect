@@ -1,4 +1,4 @@
-import { ShoppingCartPlus,UserRound,MapPin,Search,BadgeCheck,ArrowRight ,Flame ,Soup ,Utensils ,Sprout ,Heart ,Star,Plus ,IndianRupee ,ShieldCheck ,Leaf ,Motorbike     } from 'lucide-react';
+import { ShoppingCartPlus,UserRound,MapPin,Search,BadgeCheck,ArrowRight ,Flame ,Soup ,Utensils ,Sprout ,Heart ,Star,Plus ,IndianRupee ,ShieldCheck ,Leaf ,Motorbike ,Moped     } from 'lucide-react';
 
 import { CombineData } from '../components/Main';
 
@@ -30,4 +30,4 @@ return(
 
 
 
-export {ShoppingCartPlus,UserRound,MapPin,Search,BadgeCheck,ArrowRight ,Flame ,Soup ,Utensils ,Sprout ,Heart ,Star,Plus ,IndianRupee ,ShieldCheck ,Leaf ,Motorbike,Shop,PureVegIcon }
+export {ShoppingCartPlus,UserRound,MapPin,Search,BadgeCheck,ArrowRight ,Flame ,Soup ,Utensils ,Sprout ,Heart ,Star,Plus ,IndianRupee ,ShieldCheck ,Leaf ,Motorbike,Shop,PureVegIcon,Moped  }

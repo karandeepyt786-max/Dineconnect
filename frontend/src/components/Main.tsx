@@ -6,6 +6,7 @@ import React, {
   useState,
 } from "react";
 import {
+  Moped ,
   MapPin,
   Search,
   BadgeCheck,
@@ -81,7 +82,7 @@ export interface textItemsData {
   BGcolor?: string;
 }
 
-type Price = Omit<textItemsData, "Text"> & { Price: number };
+type Price = Omit<textItemsData, "Text" | "TextColor"> & { Price: number };
 
 export interface CombineData extends textItemsData {
   PureVegIcon?: Iconsprops;
@@ -145,6 +146,14 @@ const rendericon = function P(
     console.log("icon not available");
   }
 };
+
+type NoBGText=Omit<textItemsData,"BGcolor" | "TextColor">
+
+type FSSAI={
+  Logo:{icon:Iconsprops,BGcolor:string,fillcolor:string,size:number,color:string},
+  Heading:NoBGText,
+  Desc:NoBGText
+}
 
 function DarkredBTN(props: DarkBrownButton) {
   return (
@@ -427,7 +436,7 @@ export function DiningEcosystem() {
 function PureVeg(props: CombineData) {
   return (
     <>
-      <div className="flex items-center justify-center h-8 gap-2 px-2 bg-white rounded-md PureVeg">
+      <div className={`flex items-center justify-center h-8 gap-2 px-2 rounded-md bg-white PureVeg border-2 border-gray-200`}>
         <PureVegIcon
           Fillcolor={""}
           TextFirst={props.TextFirst}
@@ -453,9 +462,9 @@ function IconDataWithOrder(props: CombineData) {
         className={`PureVeg flex gap-2  items-center justify-center p-2 rounded-md`}
       >
         <div
-          className={`font-bold text-[${props.TextColor}] text-[${props.TextSize}px] tracking-[2px] ${props.TextFirst ? "order-1" : "order-2"}`}
+        style={{color:`${props.TextColor}`}}  className={`font-bold  text-[${props.TextSize}px] tracking-[2px] ${props.TextFirst ? "order-1" : "order-2"}`}
         >
-          4.0
+         {props.Text}
         </div>
 
         {/* <Star size={"0.9rem"} color='#6E3900' fill=''/> */}
@@ -531,7 +540,7 @@ function PureVEG(props: isVegOrNonVeg) {
               <div className={`title text-[${props.PriceComment.TextSize}px] text-[${props.PriceComment.TextColor}] `}>
                 {props.PriceComment.Text}
               </div>
-              <div style={{fontSize:`${props.Price.TextSize}px`}} className="font-semibold priceInRS">₹{props.Price.Price}</div>
+              <div style={{fontSize:`${props.Price.TextSize}px`}} className="font-semibold priceInINR">₹{props.Price.Price}</div>
             </div>
 
             <div
@@ -559,7 +568,7 @@ export function DailySelection() {
   ];
   return (
     <>
-      <div className={`flex flex-col gap-1 bg-[#FAF2EE]`}>
+      <div className={`flex flex-col gap-1 bg-[#FAF2EE] px-4`}>
         <h1
           style={{ color: `${Tokens.colors.MainRed}` }}
           className={`font-semibold  `}
@@ -592,7 +601,7 @@ export function DailySelection() {
         </ul>
       </div>
 
-      <div className="flex flex-col gap-5 DifferThali">
+      <div className="flex flex-col gap-5 px-4 DifferThali">
         
      <PureVEG
         PureVeg={{
@@ -644,7 +653,6 @@ export function DailySelection() {
         Price={{
           Price: 140,
           TextSize: 24,
-          TextColor: "#15803D",
           BGcolor: "#BBF7D0",
         }}
       />
@@ -699,7 +707,6 @@ export function DailySelection() {
         Price={{
           Price: 260,
           TextSize: 24,
-          TextColor: "#15803D",
           BGcolor: "#BBF7D0",
         }}
       />
@@ -712,8 +719,55 @@ export function DailySelection() {
   );
 }
 
+export function FSSAI(props:FSSAI){
+  return(
+    <>
+    <div className="flex items-center justify-start h-20 gap-3 bg-white pl-7 rounded-xl FSSAIcontainer ">
+      
+      <div className="p-3 h-fit w-fit Logo rounded-xl" style={{backgroundColor:`${props.Logo.BGcolor}`}}>
+        {rendericon(props.Logo.icon,2,props.Logo.fillcolor,props.Logo.color)}
+      </div>
+
+      <div className="flex flex-col HeadAndDes ">
+        <div className="font-semibold Heading" style={{fontSize:`${props.Heading.TextSize}px`}}>
+          {props.Heading.Text}
+        </div>
+        <div className="Desc" style={{fontSize:`${props.Desc.TextSize}px`}}>
+          {props.Desc.Text}
+        </div>
+      </div>
+      
+    </div>
+    </>
+  )
+}
+
 export function FssaiVerified() {
-  return <h1>fssai</h1>;
+  return (
+    <>
+    <div className="flex flex-col w-full gap-5 px-4 pt-10 mt-3 FSSAI" style={{backgroundColor:`#FFF8F5`}}>
+      
+      <FSSAI
+        Logo={{icon:ShieldCheck,BGcolor:"#BBF7D0",fillcolor:"#BBF7D0",size:2,color:"#236B3E"}}
+  Heading={{Text:"FSSAI & Kitchen Verified",TextSize:17}}
+  Desc={{Text:"Every restaurant and home kitchen is officially inspected and food-safety certified.",TextSize:12}}
+      />
+
+      <FSSAI
+        Logo={{icon:Leaf,BGcolor:"#FFDAD2",fillcolor:"#FFDAD2",size:2,color:"#A52504"}}
+  Heading={{Text:"Clear Veg & Allergen Tags",TextSize:17}}
+  Desc={{Text:"Strict separation of cookware with unambiguous green and red dietary markings.",TextSize:12}}
+      />
+
+            <FSSAI
+        Logo={{icon:Moped ,BGcolor:"#FFDCC3",fillcolor:"#FFDCC3",size:2,color:"#854600"}}
+  Heading={{Text:"Live Kitchen-to-Door Tracking",TextSize:17}}
+  Desc={{Text:"Real-time telemetry showing live preparation stages and contactless delivery dispatch.",TextSize:12}}
+      />
+      
+    </div>
+    </>
+  )
 }
 
 export function PartnerDineconnect() {
@@ -724,7 +778,7 @@ const Main = () => {
   const { isMobile, isTablet, isDesktop } = useDevice();
 
   return (
-    <div className="flex flex-col justify-between h-auto bg-[#FAF2EE] px-4 ">
+    <div className="flex flex-col justify-between h-auto bg-[#FAF2EE]  ">
       <SearchMeal />
       <DiningEcosystem />
       <DailySelection />
